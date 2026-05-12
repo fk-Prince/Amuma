@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('subscription_payments', function (Blueprint $table) {
             $table->id('subscription_payment_id');
+            $table->uuid('subscription_payment_uuid')->unique();
             $table->string('xendit_invoice_id');
             $table->string('payment_reference_id');
             $table->foreignId('subscription_id')->constrained('subscriptions', 'subscription_id');

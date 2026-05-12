@@ -26,6 +26,18 @@ class User extends Authenticatable
         'profile_picture'
     ];
 
+    protected function authorizeRoles($actor, array $roles)
+    {
+        if (! $actor->hasAnyRole($roles)) {
+            return response()->json([
+                'status' => false,
+                'message' => 'Unauthorized.',
+            ], 403);
+        }
+
+        return null;
+    }
+
 
     public function uniqueIds()
     {

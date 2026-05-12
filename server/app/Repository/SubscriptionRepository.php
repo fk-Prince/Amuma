@@ -25,9 +25,13 @@ class SubscriptionRepository
 
     public function findByUuid(string $uuid)
     {
-        return Subscription::where('uuid', $uuid)->first();
+        return Subscription::where('subscription_uuid', $uuid)->first();
     }
 
+    public function findManyByUuids(string $uuids)
+    {
+        return Subscription::whereIn('uuid', $uuids)->get();
+    }
     public function update(string $uuid, array $payload)
     {
         $model = $this->findByUuid($uuid);

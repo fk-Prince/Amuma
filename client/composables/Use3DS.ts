@@ -11,6 +11,7 @@ export const use3DS = () => {
             z-index: 9999;
         `;
 
+        // MODAL
         const modal = document.createElement("div");
         modal.style.cssText = `
             background: white;
@@ -21,8 +22,10 @@ export const use3DS = () => {
             width: 500px;
             height: 620px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
         `;
 
+        // HEADER
         const header = document.createElement("div");
         header.style.cssText = `
             padding: 12px 16px;
@@ -31,9 +34,31 @@ export const use3DS = () => {
             font-size: 14px;
             font-weight: 600;
             color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         `;
-        header.innerHTML = `<span>🔒 ${title}</span>`;
 
+        // TITLE
+        const titleEl = document.createElement("span");
+        titleEl.innerHTML = `🔒 ${title}`;
+
+        // CLOSE BTN
+        const closeBtn = document.createElement("button");
+        closeBtn.innerHTML = "✕";
+        closeBtn.style.cssText = `
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            cursor: pointer;
+            color: #666;
+        `;
+
+        header.appendChild(titleEl);
+        header.appendChild(closeBtn);
+
+
+        // MODAL FRAME
         const iframe = document.createElement("iframe");
         iframe.src = url;
         iframe.style.cssText = `flex: 1; border: none; width: 100%;`;
@@ -44,6 +69,7 @@ export const use3DS = () => {
         document.body.appendChild(overlay);
 
         let closed = false;
+
         const closeModal = () => {
             if (!closed && document.body.contains(overlay)) {
                 closed = true;
@@ -51,7 +77,11 @@ export const use3DS = () => {
             }
         };
 
+
+        closeBtn.addEventListener("click", closeModal);
+
         let completionCallback: (() => void) | null = null;
+
         const onComplete = (cb: () => void) => {
             completionCallback = cb;
         };
@@ -59,12 +89,14 @@ export const use3DS = () => {
         iframe.addEventListener("load", () => {
             try {
                 const iframeUrl = iframe.contentWindow?.location.href;
+
                 console.log("iframe landed on:", iframeUrl);
+
                 if (completionCallback) {
                     completionCallback();
                 }
             } catch {
-                console.log("still on Xendit domain, waiting for OTP...");
+                console.log("still on Xendit domain...");
             }
         });
 

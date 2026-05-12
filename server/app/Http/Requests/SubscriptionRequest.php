@@ -28,8 +28,8 @@ class SubscriptionRequest extends FormRequest
             'plan_code' => ['required', 'string'],
             'billing_interval' => ['required'],
             'payment_method' => ['required'],
-            'branch_name' => ['required'],
-            'branch_address' => ['required'],
+            'branch_name' => ['nullable'],
+            'branch_address' => ['nullable'],
         ];
     }
 }

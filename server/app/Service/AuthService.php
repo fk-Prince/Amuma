@@ -21,14 +21,14 @@ class AuthService
         if (!$user) {
             return [
                 'status' => false,
-                'message' => 'User not found',
+                'message' => __('User not found'),
             ];
         }
 
         if (!Hash::check($payload['password'], $user->password)) {
             return [
                 'status' => false,
-                'message' => 'Invalid credentials',
+                'message' => __('Invalid credentials'),
             ];
         }
 
@@ -42,7 +42,7 @@ class AuthService
 
         return  response()->json([
             'status' => true,
-            'message' => 'Login successful',
+            'message' => __('Login successful'),
             'user' => $user,
             'access_token' => $token,
         ], 200)->cookie($cookies);

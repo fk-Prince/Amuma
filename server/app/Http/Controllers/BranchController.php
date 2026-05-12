@@ -15,37 +15,37 @@ class BranchController extends Controller
         $this->branchService = $branchService;
     }
 
-    public function index(Request $request)
-    {
-        return $this->branchService->listBranch(
-            $request->user(), 
-            $request->input('per_page', 15)
-        );
-    }
+    // public function index(Request $request)
+    // {
+    //     return $this->branchService->listBranch(
+    //         $request->user(), 
+    //         $request->input('per_page', 15)
+    //     );
+    // }
 
-    public function store(Request $request)
-    {
-        return $this->branchService->createBranch($request->user(), $request->all());
-    }
+    // public function store(Request $request)
+    // {
+    //     return $this->branchService->createBranch($request->user(), $request->all());
+    // }
 
-    public function show(Request $request, string $uuid)
-    {
-        return $this->branchService->getBranch($request->user(), $uuid);
-    }
+    // public function show(Request $request, string $uuid)
+    // {
+    //     return $this->branchService->getBranch($request->user(), $uuid);
+    // }
 
-    public function update(Request $request, string $uuid)
-    {
-        return $this->branchService->updateBranch($request->user(), $uuid, $request->all());
-    }
+    // public function update(Request $request, string $uuid)
+    // {
+    //     return $this->branchService->updateBranch($request->user(), $uuid, $request->all());
+    // }
 
-    public function destroy(Request $request, string $uuid)
-    {
-        $this->branchService->deleteBranch($request->user(), $uuid);
-        return response()->json(['message' => 'Deleted successfully'], 200);
-    }
-    
-    public function restore(Request $request, string $uuid)
-    {
-        return $this->branchService->restoreBranch($request->user(), $uuid);
-    }
+    // public function destroy(Request $request, string $uuid)
+    // {
+    //     $this->branchService->deleteBranch($request->user(), $uuid);
+    //     return response()->json(['message' => 'Deleted successfully'], 200);
+    // }
+
+    // public function restore(Request $request, string $uuid)
+    // {
+    //     return $this->branchService->restoreBranch($request->user(), $uuid);
+    // }
 }

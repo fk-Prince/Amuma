@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RenewSubscriptionRequest;
 use App\Http\Requests\SubscriptionRequest;
 use App\Service\SubscriptionService;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class SubscriptionController extends Controller
     public function subscription(SubscriptionRequest $request)
     {
         $payload = $request->validated();
-        return $this->subscriptionService->makePayment($payload);
+        return $this->subscriptionService->makeSubscription($payload);
     }
 
     public function handleWebhook(Request $request)
@@ -30,5 +31,11 @@ class SubscriptionController extends Controller
     public function getSubscriptionInfo(SubscriptionRequest $request)
     {
         return response()->json($this->subscriptionService->createSubscription($request->all()));
+    }
+
+    public function renewSubscription(RenewSubscriptionRequest $request)
+    {
+        $payload = $request->validated();
+        return $this->subscriptionService->makeRenewal($payload);
     }
 }

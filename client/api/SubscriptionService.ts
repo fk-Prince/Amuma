@@ -32,6 +32,10 @@ class SubscriptionService extends BaseService {
         return await this.request(this.resource + '/detail', 'GET', payload);
     }
 
+    async renew(payload: object) {
+        return await this.request(this.resource + '/renew', 'POST', payload);
+    }
+
     private get resource() {
         const config = useRuntimeConfig()
         return `${config.public.backendApi}/api/subscription`

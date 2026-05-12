@@ -15,37 +15,37 @@ class PriceController extends Controller
         $this->priceService = $priceService;
     }
 
-    public function index(Request $request)
-    {
-        return $this->priceService->listPrice(
-            $request->user(), 
-            $request->input('per_page', 15)
-        );
-    }
+    // public function index(Request $request)
+    // {
+    //     return $this->priceService->listPrice(
+    //         $request->user(), 
+    //         $request->input('per_page', 15)
+    //     );
+    // }
 
-    public function store(Request $request)
-    {
-        return $this->priceService->createPrice($request->user(), $request->all());
-    }
+    // public function store(Request $request)
+    // {
+    //     return $this->priceService->createPrice($request->user(), $request->all());
+    // }
 
-    public function show(Request $request, string $uuid)
-    {
-        return $this->priceService->getPrice($request->user(), $uuid);
-    }
+    // public function show(Request $request, string $uuid)
+    // {
+    //     return $this->priceService->getPrice($request->user(), $uuid);
+    // }
 
-    public function update(Request $request, string $uuid)
-    {
-        return $this->priceService->updatePrice($request->user(), $uuid, $request->all());
-    }
+    // public function update(Request $request, string $uuid)
+    // {
+    //     return $this->priceService->updatePrice($request->user(), $uuid, $request->all());
+    // }
 
-    public function destroy(Request $request, string $uuid)
-    {
-        $this->priceService->deletePrice($request->user(), $uuid);
-        return response()->json(['message' => 'Deleted successfully'], 200);
-    }
-    
-    public function restore(Request $request, string $uuid)
-    {
-        return $this->priceService->restorePrice($request->user(), $uuid);
-    }
+    // public function destroy(Request $request, string $uuid)
+    // {
+    //     $this->priceService->deletePrice($request->user(), $uuid);
+    //     return response()->json(['message' => 'Deleted successfully'], 200);
+    // }
+
+    // public function restore(Request $request, string $uuid)
+    // {
+    //     return $this->priceService->restorePrice($request->user(), $uuid);
+    // }
 }

@@ -27,6 +27,10 @@ class BranchRepository
     {
         return Branch::where('uuid', $uuid)->first();
     }
+    public function findByField(string $value, string $field)
+    {
+        return Branch::where($field,  $value)->first();
+    }
 
     public function update(string $uuid, array $payload)
     {

@@ -14,6 +14,7 @@ return new class extends Migration
 
         Schema::create('plans', function (Blueprint $table) {
             $table->id('plan_id');
+            $table->string('description');
             $table->foreignId('price_id')->constrained('prices', 'price_id');
             $table->string('plan_code');
         });

@@ -16,13 +16,13 @@ class PriceService
         $this->priceRepository = $priceRepository;
     }
 
-    public function createPrice(object $payload)
+    public function createPrice(float $amount): int
     {
-        $data = [
-            'price' => $payload,
-            'valid_from' => now()
-        ];
-        $price = Price::create($data);
+        $price = Price::create([
+            'price' => $amount,
+            'valid_from' => now(),
+        ]);
+
         return $price->price_id;
     }
 

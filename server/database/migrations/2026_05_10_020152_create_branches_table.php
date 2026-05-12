@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('branches', function (Blueprint $table) {
             $table->id('branch_id');
+            $table->uuid('branch_uuid')->unique();
             $table->foreignId('owner_user_id')->constrained('users', 'user_id');
             $table->foreignId('organization_id')->nullable(true)->constrained('organizations', 'organization_id');
             $table->string('branch_name');
+            $table->binary('primary_image')->nullable(true);
             $table->string('branch_address');
             $table->timestamps();
         });

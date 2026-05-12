@@ -2,17 +2,24 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 
 class Subscription extends Model
 {
+    use HasUuids;
     //
     protected $primaryKey = 'subscription_id';
+
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
+    public function uniqueIds()
+    {
+        return ['subscription_uuid'];
+    }
     protected $fillable = [
         'plan_id',
         'branch_id',

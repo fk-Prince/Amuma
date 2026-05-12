@@ -45,16 +45,19 @@ class DatabaseSeeder extends Seeder
 
         Plan::create([
             'plan_code' => 'A',
+            'description' => 'Online',
             'price_id' => 1,
         ]);
 
         Plan::create([
             'plan_code' => 'B',
+            'description' => 'Facility',
             'price_id' => 2,
         ]);
 
         Plan::create([
             'plan_code' => 'C',
+            'description' => 'Online + Facility',
             'price_id' => 3,
         ]);
     }
